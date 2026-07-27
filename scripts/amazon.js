@@ -1,4 +1,4 @@
-console.log('hello!');
+console.log('start');
 
 /* let productsHTML = ''; */
 
@@ -29,8 +29,8 @@ products.forEach((product) => {
               $${(product.priceCents / 100).toFixed(2)}
             </div>
 
-            <div class="product-quantity-container">
-              <select>
+            <div class="product-quantity-container ">
+              <select class="js-quantity-selector-${product.id}">
                 <option selected value="1">1</option>
                 <option value="2">2</option>
                 <option value="3">3</option>
@@ -74,6 +74,8 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
       }
     });
 
+    const quantitySelector = document.querySelector(`.js-quantity-selector-${product.id}`);
+
     if (matchingItem) {
       matchingItem.quantity += 1;
     }else {
@@ -84,7 +86,7 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
     }
     console.log(cart);
 
-    let cartQuantity = '';
+    let cartQuantity = 0;
 
     cart.forEach((item) => {
       cartQuantity += item.quantity;
@@ -95,7 +97,26 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
       .innerHTML = cartQuantity;
 
     console.log(cartQuantity);
-    console.log(cart)
+    
+    console.log(quantitySelector.value);
+
+    
+
+   
+    
   });  
 });
+
+//quantity selector
+
+console.log('we are here');
+/* 
+const jsSelector = document.querySelectorAll('.js-selector').forEach((value) => {
+  
+  jsSelector.forEach.value = 5;
+});
+ */
+
+const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
+
 
