@@ -656,5 +656,37 @@ const products = [
       "apparel",
       "mens"
     ]
+  },
+  {
+    id: "id1",
+    image: "images/products/men-cozy-fleece-zip-up-hoodie-red.jpg",
+    name: "Pen",
+    rating: {
+      stars: 1,
+      count: 105
+    },
+    priceCents: 200,
+    keywords: [
+      "sweaters",
+      "hoodies",
+      "apparel",
+      "mens"
+    ]
+  },
+  {
+    id: "id2",
+    image: "images/products/men-cozy-fleece-zip-up-hoodie-red.jpg",
+    name: "Desk",
+    rating: {
+      stars: 1.5,
+      count: 317
+    },
+    priceCents: 12400,
+    keywords: [
+      "sweaters",
+      "hoodies",
+      "apparel",
+      "mens"
+    ]
   }
 ];
