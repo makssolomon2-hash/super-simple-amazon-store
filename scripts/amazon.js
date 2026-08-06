@@ -1,7 +1,5 @@
 console.log('start');
 
-/* let productsHTML = ''; */
-
 let productsHTML = '';
 
 products.forEach((product) => {
@@ -61,7 +59,6 @@ products.forEach((product) => {
 
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
-
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   button.addEventListener('click', () => {
     const productId = button.dataset.productId;
@@ -74,14 +71,15 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
       }
     });
 
-    const quantitySelector = document.querySelector(`.js-quantity-selector-${product.id}`);
+    const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
+    const quantity = Number(quantitySelector.value);
 
     if (matchingItem) {
-      matchingItem.quantity += 1;
+      matchingItem.quantity += quantity;
     }else {
         cart.push({
         productId: productId,
-        quantity: 1
+        quantity: quantity
       });
     }
     console.log(cart);
@@ -92,31 +90,16 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
       cartQuantity += item.quantity;
     })
 
-
     document.querySelector('.cart-quantity')
       .innerHTML = cartQuantity;
 
-    console.log(cartQuantity);
-    
-    console.log(quantitySelector.value);
-
-    
-
-   
-    
+    console.log(cartQuantity);  
+    console.log(quantitySelector.value); 
   });  
 });
 
 //quantity selector
-
 console.log('we are here');
-/* 
-const jsSelector = document.querySelectorAll('.js-selector').forEach((value) => {
-  
-  jsSelector.forEach.value = 5;
-});
- */
 
-const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
 
 
