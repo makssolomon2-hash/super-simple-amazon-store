@@ -1,6 +1,10 @@
 console.log('start');
 
+import {cart} from '../data/cart.js';
+import {products} from '../data/products.js';
+
 let productsHTML = '';
+
 
 products.forEach((product) => {
   productsHTML +=  `
@@ -83,16 +87,16 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
       const previousTimeoutId = addedMessageTimeouts[productId];
         if (previousTimeoutId) {
           clearTimeout(previousTimeoutId);
+          console.log('timer has been reset');
         }
 
-        const setTimeoutId = setTimeout(() => {
+        const timeoutId = setTimeout(() => {
           addedMessage.classList.remove('js-added-to-cart-visible');
+          
         }, 2000);
 
-        addedMessageTimeouts[productId] = timeoutId
+        addedMessageTimeouts[productId] = timeoutId;
     });
-      
-
 
     if (matchingItem) {
       matchingItem.quantity += quantity;
@@ -115,13 +119,10 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
 
     console.log(cartQuantity);  
     console.log(quantitySelector.value);
-    
-    
+     
   });  
 });
 
-//quantity selector
-console.log('we are here');
 
 
 
