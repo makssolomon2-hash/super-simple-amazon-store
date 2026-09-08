@@ -9,6 +9,8 @@ export const cart = [
   }
 ];
 
+
+
 export function addToCart(productId , quantity){
   
    let matchingItem;
