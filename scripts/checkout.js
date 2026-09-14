@@ -15,7 +15,7 @@ cart.forEach((cartItem) => {
     }  
   });
 
-  console.log(matchingProduct)
+  console.log(matchingProduct);
 
 
   `
