@@ -40,14 +40,14 @@ export function addToCart(productId , quantity){
     saveToStaorage();
 }
 
-function updateCartQuantity() {
+export function updateCartQuantity() {
   let cartQuantity = 0;
 
   cart.forEach((item) => {
     cartQuantity += item.quantity;
   });
 
-  document.querySelector('.cart-quantity').innerHTML = cartQuantity;
+  document.querySelector('.cart-quantity').innerHTML = `${cartQuantity}`;
 } 
 
 export function removeFromCart(productId) {
