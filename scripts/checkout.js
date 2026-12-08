@@ -101,6 +101,21 @@ cart.forEach((cartItem) => {
 
 document.querySelector('.js-order-summary').innerHTML = cartSummaryHTML;
 
+function updateCheckoutHeader(){
+  let cartQuantity = 0;
+  cart.forEach((item) =>{
+    cartQuantity += item.quantity;
+  });
+  document.querySelector('.checkout-header-middle-section-js').innerHTML = `
+  <div class="checkout-header-middle-section">
+        Checkout (<a class="return-to-home-link" href="amazon.html">${cartQuantity} Items</a>)
+  </div>
+`;
+};
+
+updateCheckoutHeader();
+
+
 //console.log(cartSummaryHTML);
 
 document.querySelectorAll('.js-delete-link').forEach((link) => {
@@ -113,6 +128,7 @@ document.querySelectorAll('.js-delete-link').forEach((link) => {
     //console.log(container);
 
     container.remove();
+    updateCheckoutHeader();
   });
 });
   

@@ -1,3 +1,4 @@
+//IMPORTANT HOW TO SAVE IN LOCAL STORAGE
 export let cart = JSON.parse(localStorage.getItem('cart'));
   if(!cart){
     cart = [
